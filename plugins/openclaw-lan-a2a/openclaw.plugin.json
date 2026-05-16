@@ -1,0 +1,31 @@
+{
+  "id": "lan-a2a",
+  "name": "LAN A2A Gateway",
+  "description": "OpenClaw tools for calling the LAN A2A Gateway standard task API.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true,
+        "description": "Enable LAN A2A Gateway tools"
+      },
+      "gatewayUrl": {
+        "type": "string",
+        "default": "http://127.0.0.1:19789",
+        "description": "LAN A2A Gateway base URL"
+      },
+      "token": {
+        "type": "string",
+        "description": "Bearer token for the gateway"
+      },
+      "tokenEnv": {
+        "type": "string",
+        "default": "LAN_A2A_TOKEN",
+        "description": "Environment variable containing the bearer token"
+      }
+    }
+  }
+}

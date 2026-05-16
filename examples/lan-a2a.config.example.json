@@ -10,17 +10,80 @@
     "mode": "bearer",
     "tokenEnv": "LAN_A2A_TOKEN"
   },
+  "limits": {
+    "requestBodyBytes": 1048576,
+    "requestTimeoutMs": 30000
+  },
+  "audit": {
+    "enabled": true,
+    "path": "lan-a2a.audit.log"
+  },
+  "taskStore": {
+    "mode": "jsonl",
+    "path": "lan-a2a.tasks.jsonl"
+  },
+  "discovery": {
+    "enabled": false,
+    "serviceName": "_a2a._tcp.local",
+    "multicastAddress": "224.0.0.251",
+    "port": 5353,
+    "announceIntervalMs": 30000,
+    "healthCheckIntervalMs": 60000,
+    "peerTtlMs": 300000
+  },
   "runtimes": [
     {
       "id": "openclaw-main",
       "kind": "openclaw",
       "baseUrl": "http://127.0.0.1:18789",
+      "model": "openclaw:main",
+      "timeoutMs": 30000,
       "tokenEnv": "OPENCLAW_GATEWAY_TOKEN"
     },
     {
       "id": "codex-local",
       "kind": "codex-cli",
       "command": "codex",
+      "args": ["exec", "-"],
+      "cwd": "/home/damon/.openclaw/workspace/lan-a2a-gateway",
+      "timeoutMs": 120000,
+      "sessionTtlMs": 300000,
+      "killGraceMs": 5000,
+      "maxConcurrentSessions": 2,
+      "workspaceAllowlist": ["/home/damon/.openclaw/workspace"]
+    },
+    {
+      "id": "claude-local",
+      "kind": "claude-code",
+      "command": "claude",
+      "args": ["-p"],
+      "cwd": "/home/damon/.openclaw/workspace/lan-a2a-gateway",
+      "timeoutMs": 120000,
+      "sessionTtlMs": 300000,
+      "killGraceMs": 5000,
+      "maxConcurrentSessions": 2,
+      "workspaceAllowlist": ["/home/damon/.openclaw/workspace"]
+    },
+    {
+      "id": "hermes-http",
+      "kind": "hermes",
+      "baseUrl": "http://127.0.0.1:19890",
+      "messagePath": "/message:send",
+      "cancelPath": "/tasks/:id/cancel",
+      "agentCardPath": "/.well-known/agent-card.json",
+      "timeoutMs": 60000,
+      "tokenEnv": "HERMES_GATEWAY_TOKEN"
+    },
+    {
+      "id": "hermes-cli",
+      "kind": "hermes",
+      "command": "hermes",
+      "args": ["run", "-"],
+      "cwd": "/home/damon/.openclaw/workspace/lan-a2a-gateway",
+      "timeoutMs": 120000,
+      "sessionTtlMs": 300000,
+      "killGraceMs": 5000,
+      "maxConcurrentSessions": 2,
       "workspaceAllowlist": ["/home/damon/.openclaw/workspace"]
     }
   ],
