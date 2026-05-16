@@ -1,0 +1,31 @@
+{
+  "name": "lan-a2a-gateway",
+  "version": "0.1.0",
+  "description": "LAN A2A gateway for interoperable local-network agent communication across OpenClaw, Hermes, Claude Code, Codex CLI, and OpenAI-compatible runtimes.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "a2a",
+    "agent",
+    "lan",
+    "openclaw",
+    "codex",
+    "claude-code",
+    "hermes"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

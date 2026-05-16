@@ -1,0 +1,36 @@
+{
+  "self": {
+    "id": "nemo-gateway",
+    "name": "Nemo LAN A2A Gateway",
+    "host": "0.0.0.0",
+    "port": 19789,
+    "publicUrl": "http://192.168.0.107:19789"
+  },
+  "auth": {
+    "mode": "bearer",
+    "tokenEnv": "LAN_A2A_TOKEN"
+  },
+  "runtimes": [
+    {
+      "id": "openclaw-main",
+      "kind": "openclaw",
+      "baseUrl": "http://127.0.0.1:18789",
+      "tokenEnv": "OPENCLAW_GATEWAY_TOKEN"
+    },
+    {
+      "id": "codex-local",
+      "kind": "codex-cli",
+      "command": "codex",
+      "workspaceAllowlist": ["/home/damon/.openclaw/workspace"]
+    }
+  ],
+  "peers": [
+    {
+      "id": "outis",
+      "name": "Outis",
+      "url": "http://192.168.0.113:19789",
+      "tokenEnv": "OUTIS_A2A_TOKEN",
+      "scopes": ["message.send", "task.read", "artifact.read"]
+    }
+  ]
+}
